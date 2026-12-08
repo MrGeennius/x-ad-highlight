@@ -1,0 +1,32 @@
+/* El color lo define content.js según lo elegido en el popup. */
+:root { --anuncio-x-color: #ff0000; --anuncio-x-texto: #ffffff; }
+
+/* Fondo del post entero */
+[data-anuncio-x] {
+  background-color: color-mix(in srgb, var(--anuncio-x-color) 28%, transparent) !important;
+  box-shadow: inset 5px 0 0 var(--anuncio-x-color) !important;
+}
+
+/* La palabra "Anuncio" */
+[data-anuncio-x-etiqueta],
+[data-anuncio-x-etiqueta] * {
+  background-color: var(--anuncio-x-color) !important;
+  color: var(--anuncio-x-texto) !important;
+  font-weight: 700 !important;
+  border-radius: 4px;
+}
+[data-anuncio-x-etiqueta] { padding: 1px 6px !important; }
+
+/* Modo ocultar: queda en 1px porque X ignora las filas de altura 0 y deja un hueco. */
+html[data-anuncio-x-ocultar] [data-anuncio-x] {
+  display: block !important;
+  box-sizing: border-box !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
+html[data-anuncio-x-ocultar] [data-anuncio-x] > * { display: none !important; }
